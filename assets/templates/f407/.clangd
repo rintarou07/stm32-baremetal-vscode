@@ -1,0 +1,16 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m4
+    - -mthumb
+    - -mfpu=fpv4-sp-d16
+    - -mfloat-abi=hard
+    - -std=c11
+    - -Wall
+    - -Wextra
+    - -ffreestanding
+    - -DSTM32F407xx
+    - -isystem
+    - cmsis/core
+    - -isystem
+    - cmsis/device

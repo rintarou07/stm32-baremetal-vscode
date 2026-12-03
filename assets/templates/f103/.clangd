@@ -1,0 +1,14 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m3
+    - -mthumb
+    - -std=c11
+    - -Wall
+    - -Wextra
+    - -ffreestanding
+    - -DSTM32F103xB
+    - -isystem
+    - cmsis/core
+    - -isystem
+    - cmsis/device

@@ -1,0 +1,103 @@
+{
+  "name": "stm32-baremetal",
+  "displayName": "STM32 Bare-Metal Helper",
+  "description": "Cross-platform (Windows & Linux) bare-metal & CMSIS helper for STM32F103 (Cortex-M3) and STM32F407 (Cortex-M4F): 1-click project scaffold and Build / Flash / Debug / Clean buttons.",
+  "version": "0.3.0",
+  "publisher": "rintarou07",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rintarou07/stm32-baremetal-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "stm32",
+    "bare-metal",
+    "cmsis",
+    "stm32f103",
+    "stm32f407",
+    "bluepill",
+    "openocd",
+    "embedded"
+  ],
+  "activationEvents": [
+    "onCommand:stm32.newProject",
+    "onCommand:stm32.build",
+    "onCommand:stm32.run",
+    "onCommand:stm32.debug",
+    "onCommand:stm32.clean",
+    "workspaceContains:**/linker.ld",
+    "workspaceContains:**/*.ld",
+    "workspaceContains:**/Makefile"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stm32.newProject",
+        "title": "STM32: New Project (F103 / F407)",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "stm32.build",
+        "title": "STM32: Build (make)",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "stm32.run",
+        "title": "STM32: Flash & Run (ST-Link)",
+        "icon": "$(play)"
+      },
+      {
+        "command": "stm32.debug",
+        "title": "STM32: Debug (ST-Link)",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "stm32.clean",
+        "title": "STM32: Clean (make clean)",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "stm32.build",
+          "when": "stm32.isProject",
+          "group": "navigation@1"
+        },
+        {
+          "command": "stm32.run",
+          "when": "stm32.isProject",
+          "group": "navigation@2"
+        },
+        {
+          "command": "stm32.debug",
+          "when": "stm32.isProject",
+          "group": "navigation@3"
+        },
+        {
+          "command": "stm32.clean",
+          "when": "stm32.isProject",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "STM32 Bare-Metal Helper",
+      "properties": {
+        "stm32Baremetal.defaultProjectsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional default parent folder when creating new STM32 projects (leave blank to pick interactively)."
+        }
+      }
+    }
+  }
+}
